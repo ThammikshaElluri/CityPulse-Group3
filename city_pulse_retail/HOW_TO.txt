@@ -1,7 +1,0 @@
-Member 4 - analysis 6 to 10 + readme
-
-1. git pull origin main  (to get Member 3's analysis.py)
-2. Open scripts/analysis.py and paste everything from analysis_part2.py at the BOTTOM of it
-3. Open README.md and paste readme_sections.md BELOW the team members table (do not delete the table)
-4. Run: python scripts/clean.py  then  python scripts/analysis.py  -> all 10 sections, no error
-5. git add scripts/analysis.py README.md ; git commit -m "Add analysis 6-10 and readme" ; git push origin main
