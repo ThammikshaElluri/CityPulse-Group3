@@ -1,4 +1,3 @@
-<<<<<<< HEAD
 # city pulse data cleaning
 # run: python scripts/clean.py
 
@@ -73,7 +72,6 @@ df["Unit_Price"] = pd.to_numeric(df["Unit_Price"], errors="coerce")
 df["Delivery_Days"] = df["Delivery_Days"].str.replace(" days", "")
 df["Delivery_Days"] = pd.to_numeric(df["Delivery_Days"], errors="coerce")
 
-=======
 # step 6 - discount should be between 0 and 0.80
 def fix_discount(x):
     if pd.isna(x):
@@ -140,4 +138,3 @@ df["Order_Date"] = df["Order_Date"].dt.strftime("%Y-%m-%d")
 df.to_csv("data/cleaned_data.csv", index=False)
 print("rows at end:", len(df))
 print("saved cleaned_data.csv")
->>>>>>> origin/Thammiksha
