@@ -32,18 +32,20 @@ Requirements: Windows, Python 3.10+ and Git Bash.
    ```
 
 ## 3. Cleaning Rules (`scripts/clean.py`)
-| # | Rule | Result |
-|---|------|--------|
-| 1 | Drop exact duplicate rows; keep the first valid row per `Transaction_ID` | 30 duplicates + 5 repeated IDs removed |
-| 2 | Strip spaces; Title Case for segment, category and status; fix payment names (`CC` → Credit Card, `DC` → Debit Card, `Wallet` → Digital Wallet, missing → Unknown) | One spelling per value |
-| 3 | Map city variants (`Mumabi`, `Bangalore`, `New Delhi`, `hyd`) to 5 cities | 19 variants → 5 cities |
-| 4 | Parse 4 date formats; drop missing or impossible dates. Year-first dates are parsed without `dayfirst`, because `dayfirst=True` would turn `2025-01-03` into 1 March | 47 rows dropped |
-| 5 | `two`/`three` → numbers; remove `$` and `,` from prices; remove `" days"` | All numeric |
-| 6 | Discounts to a 0–0.80 fraction (`15%` → 0.15, `10` → 0.10, missing → 0); invalid values (`-0.1`, `150`) → 0 | 75 invalid reset |
-| 7 | Missing zone from city; missing customer → `GUEST`; missing segment → `Regular`; price ≤ 0 or missing → median price of that SKU | No gaps left |
-| 8 | Drop quantity ≤ 0 or > 100; negative delivery days → median | 37 rows dropped |
-| 9 | Ratings outside 1–5 → median rating of that category | All ratings 1–5 |
-| 10 | Add `Gross_Revenue`, `Net_Revenue`, `Order_Month`, `Order_DayOfWeek`; check 0 missing values; save CSV | **1,116 clean rows** |
+| # | What the rule says | Result |
+|---|---|---|
+| 1 | Remove rows that are copied twice. If the same Transaction ID appears twice, keep only the first good one. | 30 duplicate rows + 5 repeated IDs removed |
+| 2 | Remove extra spaces, write words the same way ("loyalty" and "LOYALTY" become "Loyalty"), and use full payment names (CC → Credit Card, DC → Debit Card, Wallet → Digital Wallet, empty → Unknown). | Each value is written only one way |
+| 3 | Fix wrong city spellings (Mumabi → Mumbai, Bangalore → Bengaluru, New Delhi → Delhi, hyd → Hyderabad). | 19 different spellings became 5 cities |
+| 4 | Convert dates written in 4 styles into one format, and remove rows with wrong dates like 30 Feb. Dates starting with the year are handled separately, because `dayfirst=True` would read 2025-01-03 as 1 March. | 47 rows removed |
+| 5 | Turn text into numbers: "two" → 2, "$1,203.50" → 1203.50, "5 days" → 5. | All number columns are real numbers |
+| 6 | Make every discount a number between 0 and 0.80 (15% → 0.15, 10 → 0.10, empty → 0). Impossible discounts like -0.1 or 150 become 0. | 75 wrong discounts reset to 0 |
+| 7 | Fill empty values: zone comes from the city, an empty customer becomes GUEST, an empty segment becomes Regular, and a price of 0 or missing gets the median price of that product. | No empty values left |
+| 8 | Remove quantities that are 0, negative or above 100. Negative delivery days become the median. | 37 rows removed |
+| 9 | Ratings outside 1–5 get the median rating of that category. | All ratings are between 1 and 5 |
+| 10 | Add the new columns (Gross Revenue, Net Revenue, Month, Day of Week), check there are 0 empty values, and save the clean file. | **1,116 clean rows** |
+
+Rows: 1,235 − 30 (duplicates) − 47 (bad dates) − 37 (bad quantities) − 5 (repeated IDs) = **1,116**.
 
 ## 4. Key Analytical Findings (`scripts/analysis.py`)
 Revenue figures are for **Completed** orders unless stated.
