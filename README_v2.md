@@ -17,7 +17,7 @@ Each script reads the file made by the one before it.
 | Member | File | Work |
 |---|---|---|
 | Monica | `setup.sh`, `requirement.txt`, `scripts/bronze.py` | Project setup and all 10 cleaning steps |
-| Thamiksha | `scripts/silver.py`, `README.md` | All 6 new column steps, merging and readme |
+| Thamiksha | `scripts/silver.py`, `README_v2.md` | All 6 new column steps, merging and readme |
 | Poojitha | `scripts/gold.py` (1 to 5) | Main numbers, city, category, monthly, day of week |
 | Fayaz | `scripts/gold.py` (6 to 10) | Segments, order status, delivery, discounts, payment |
 | Abhishek | `scripts/bi.py` | All 11 charts |

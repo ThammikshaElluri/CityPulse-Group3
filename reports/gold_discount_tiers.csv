@@ -1,0 +1,5 @@
+Discount_Tier,Orders,Avg_Units,Avg_Net_Revenue
+0% (Full Price),351,2.65,395.67
+1%–10% (Low),277,2.7,411.89
+11%–20% (Medium),186,2.78,295.12
+>20% (Deep),56,2.96,412.41

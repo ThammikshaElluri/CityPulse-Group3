@@ -1,0 +1,7 @@
+Payment_Method,Orders,Net_Revenue,AOV,Share_%
+UPI,371,142803.21,384.91,33.09
+Credit Card,277,119276.88,430.6,27.64
+Debit Card,191,76029.7,398.06,17.62
+Digital Wallet,142,51026.26,359.34,11.83
+Cash,96,32289.07,336.34,7.48
+Unknown,39,10081.07,258.49,2.34
