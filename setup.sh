@@ -2,7 +2,7 @@
 set -e
 
 echo "Initializing City Pulse project structure..."
-mkdir -p data scripts
+mkdir -p data scripts reports
 
 if [ ! -d ".venv" ]; then
     python -m venv .venv
