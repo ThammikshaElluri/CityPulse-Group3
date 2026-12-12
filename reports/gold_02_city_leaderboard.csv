@@ -1,3 +1,4 @@
+"Question 2: Which city and zone earns the most? We add up the revenue of completed orders for each city.",,,,,
 Store_Zone,Store_City,Net_Revenue,Orders,AOV,Share_%
 South,Bengaluru,86032.8,214,402.02,25.99
 West,Mumbai,78486.61,245,320.35,23.71

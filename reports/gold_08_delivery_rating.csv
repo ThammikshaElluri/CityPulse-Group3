@@ -1,3 +1,4 @@
+"Question 8: Does slow delivery give lower ratings? We find the average rating for each number of delivery days.",,
 Delivery_Days,Avg_Rating,Orders
 0,4.57,225
 1,4.36,169

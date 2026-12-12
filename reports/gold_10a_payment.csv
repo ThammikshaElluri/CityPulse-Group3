@@ -1,3 +1,4 @@
+"Question 10: Which payment methods are used the most? We compare the payment methods, overall and in each city.",,,,
 Payment_Method,Orders,Net_Revenue,AOV,Share_%
 UPI,371,142803.21,384.91,33.09
 Credit Card,277,119276.88,430.6,27.64

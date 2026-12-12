@@ -1,3 +1,4 @@
+"Question 3: Which categories and products sell the most? We add up the revenue for each category and find the top 5 products.",,,
 Product_Category,Net_Revenue,Units,Avg_Discount
 Electronics,208406.78,506,7.55
 Home & Kitchen,54229.17,389,9.08

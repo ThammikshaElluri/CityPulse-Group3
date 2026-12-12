@@ -1,3 +1,4 @@
+"Question 7: How many orders are returned or cancelled, and how much money is lost? We find the % of each order status and add up the lost revenue.",,,,,
 Product_Category,Cancelled,Completed,Pending,Returned,Revenue_Lost
 Apparel,6.72,83.0,3.56,6.72,4241.72
 Beauty & Personal Care,7.03,78.38,3.24,11.35,3793.45

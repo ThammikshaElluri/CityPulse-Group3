@@ -1,3 +1,4 @@
+"Question 4: How does revenue change every month? We add up the revenue for each month and compare it with the month before.",,,
 Order_Month,Net_Revenue,Orders,Growth_%
 2025-01,42248.54,89,
 2025-02,29436.34,67,-30.33

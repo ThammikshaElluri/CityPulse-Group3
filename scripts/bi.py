@@ -6,6 +6,8 @@ import matplotlib.pyplot as plt
 
 df = pd.read_csv("data/silver_data.csv")
 
+# the first line of every gold file is the question, so we skip it with skiprows=1
+
 blue = "#257de0"
 orange = "#f47230"
 
@@ -23,7 +25,7 @@ def save(name):
 
 
 # 1 - main numbers as a table
-kpi = pd.read_csv("reports/gold_kpis.csv").iloc[0]
+kpi = pd.read_csv("reports/gold_01_kpis.csv", skiprows=1).iloc[0]
 rows = [
     ["Completed Orders", f"{kpi['Orders']:,.0f}"],
     ["Units Sold", f"{kpi['Units_Sold']:,.0f}"],
@@ -42,7 +44,7 @@ save("01_kpi_summary.png")
 
 
 # 2 - revenue by city
-city = pd.read_csv("reports/gold_city_leaderboard.csv")
+city = pd.read_csv("reports/gold_02_city_leaderboard.csv", skiprows=1)
 plt.figure(figsize=(8, 5))
 bars = plt.bar(city["Store_City"], city["Net_Revenue"], color=blue, width=0.6)
 plt.bar_label(bars, labels=[f"{x:.1f}%" for x in city["Share_%"]])
@@ -53,7 +55,7 @@ save("02_city_revenue.png")
 
 
 # 3 - revenue by category
-category = pd.read_csv("reports/gold_category.csv").sort_values("Net_Revenue")
+category = pd.read_csv("reports/gold_03a_category.csv", skiprows=1).sort_values("Net_Revenue")
 plt.figure(figsize=(9, 5))
 bars = plt.barh(category["Product_Category"], category["Net_Revenue"], color=blue, height=0.6)
 plt.bar_label(bars, labels=[f"${x:,.0f}" for x in category["Net_Revenue"]], padding=3)
@@ -65,7 +67,7 @@ save("03_category_revenue.png")
 
 
 # 4 - top 5 products
-top5 = pd.read_csv("reports/gold_top5_skus.csv")
+top5 = pd.read_csv("reports/gold_03b_top5_skus.csv", skiprows=1)
 plt.figure(figsize=(8, 5))
 bars = plt.bar(top5["Product_SKU"], top5["Net_Revenue"], color=blue, width=0.6)
 plt.bar_label(bars, labels=[f"${x:,.0f}" for x in top5["Net_Revenue"]])
@@ -76,7 +78,7 @@ save("04_top5_skus.png")
 
 
 # 5 - revenue by month
-month = pd.read_csv("reports/gold_monthly.csv")
+month = pd.read_csv("reports/gold_04_monthly.csv", skiprows=1)
 plt.figure(figsize=(11, 5))
 plt.plot(month["Order_Month"], month["Net_Revenue"], color=blue, marker="o", linewidth=2)
 # write the growth above the point if it went up, below if it went down
@@ -96,7 +98,7 @@ save("05_monthly_trend.png")
 
 
 # 6 - orders by day
-day = pd.read_csv("reports/gold_day_of_week.csv")
+day = pd.read_csv("reports/gold_05a_day_of_week.csv", skiprows=1)
 plt.figure(figsize=(9, 5))
 bars = plt.bar(day["Order_DayOfWeek"], day["Orders"], color=blue, width=0.6)
 plt.bar_label(bars)
@@ -109,7 +111,7 @@ save("06_day_of_week.png")
 # 7 - customer segments
 # revenue is in thousands and AOV is in hundreds, so AOV bars would be too small to see
 # we show both as % of the highest segment and write the real value on top
-segment = pd.read_csv("reports/gold_segments.csv")
+segment = pd.read_csv("reports/gold_06_segments.csv", skiprows=1)
 revenue = segment["Net_Revenue"] / segment["Net_Revenue"].max() * 100
 aov = segment["AOV"] / segment["AOV"].max() * 100
 x = range(len(segment))
@@ -139,7 +141,7 @@ save("08_order_status.png")
 
 
 # 9 - delivery days and rating
-delivery = pd.read_csv("reports/gold_delivery_rating.csv")
+delivery = pd.read_csv("reports/gold_08_delivery_rating.csv", skiprows=1)
 plt.figure(figsize=(8, 5))
 plt.plot(delivery["Delivery_Days"], delivery["Avg_Rating"], color=blue, marker="o", linewidth=2)
 for i in range(len(delivery)):
@@ -152,7 +154,7 @@ save("09_delivery_vs_rating.png")
 
 
 # 10 - discount groups
-discount = pd.read_csv("reports/gold_discount_tiers.csv")
+discount = pd.read_csv("reports/gold_09_discount_tiers.csv", skiprows=1)
 plt.figure(figsize=(8, 5))
 bars = plt.bar(discount["Discount_Tier"], discount["Avg_Net_Revenue"], color=blue, width=0.6)
 plt.bar_label(bars, labels=[f"${x:,.0f}" for x in discount["Avg_Net_Revenue"]])
@@ -163,7 +165,7 @@ save("10_discount_tier.png")
 
 
 # 11 - payment methods in every city
-payment = pd.read_csv("reports/gold_payment_by_city.csv", index_col="Store_City")
+payment = pd.read_csv("reports/gold_10b_payment_by_city.csv", skiprows=1, index_col="Store_City")
 payment = payment[["UPI", "Credit Card", "Debit Card", "Digital Wallet", "Cash", "Unknown"]]
 colors = ["#257de0", "#f47230", "#00b894", "#f2a600", "#ee7fac", "#b5b5b5"]
 chart = payment.plot(kind="bar", stacked=True, color=colors, edgecolor="white", figsize=(10, 6), rot=0)

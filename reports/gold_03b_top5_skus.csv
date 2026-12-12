@@ -1,0 +1,7 @@
+"Question 3: Which categories and products sell the most? We add up the revenue for each category and find the top 5 products.",
+Product_SKU,Net_Revenue
+SKU-EL-102,106781.9
+SKU-EL-101,60392.99
+SKU-HK-403,28628.46
+SKU-EL-104,27614.93
+SKU-AP-204,19475.73

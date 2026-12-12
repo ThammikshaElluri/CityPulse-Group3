@@ -1,3 +1,4 @@
+"Question 5: Which day is best, and are weekdays better than weekends? We compare the orders and revenue of each day.",,,
 Order_DayOfWeek,Orders,Net_Revenue,AOV
 Monday,140,62393.35,445.67
 Tuesday,153,52764.52,344.87

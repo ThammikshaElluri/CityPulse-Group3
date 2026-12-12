@@ -1,3 +1,4 @@
+"Question 6: How do customer segments compare, and do customers come back? We compare the revenue of each segment and find customers with more than 1 order.",,,,,
 Customer_Segment,Net_Revenue,Orders,Avg_Discount,AOV,Repeat_%
 Loyalty,113289.58,268,7.78,422.72,85.71
 New,58349.88,142,7.82,410.91,89.57

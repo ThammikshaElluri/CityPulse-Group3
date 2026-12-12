@@ -13,8 +13,17 @@ done = df[df["Order_Status"] == "Completed"]
 total_revenue = done["Net_Revenue"].sum()
 
 
+# saves the answer, with the question written in the first line
+def save(table, name, question):
+    commas = "," * (len(table.columns) - 1)
+    with open("reports/" + name, "w", encoding="utf-8") as file:
+        file.write('"' + question + '"' + commas + "\n")
+        table.to_csv(file, index=False, lineterminator="\n")
+
+
 # 1 - main numbers
-print("\n--- 1. Main numbers (completed orders) ---")
+question = "Question 1: What are the overall sales numbers? We count the completed orders and add up the units, revenue and discount."
+print("\n" + question)
 kpi = pd.DataFrame({
     "Orders": [len(done)],
     "Units_Sold": [done["Quantity"].sum()],
@@ -25,11 +34,12 @@ kpi = pd.DataFrame({
 })
 kpi = kpi.round(2)
 print(kpi)
-kpi.to_csv("reports/gold_kpis.csv", index=False)
+save(kpi, "gold_01_kpis.csv", question)
 
 
 # 2 - which city earns the most
-print("\n--- 2. City and zone ---")
+question = "Question 2: Which city and zone earns the most? We add up the revenue of completed orders for each city."
+print("\n" + question)
 city = done.groupby(["Store_Zone", "Store_City"]).agg(
     Net_Revenue=("Net_Revenue", "sum"),
     Orders=("Transaction_ID", "count")
@@ -38,11 +48,12 @@ city["AOV"] = city["Net_Revenue"] / city["Orders"]
 city["Share_%"] = city["Net_Revenue"] / total_revenue * 100
 city = city.sort_values("Net_Revenue", ascending=False).round(2)
 print(city)
-city.to_csv("reports/gold_city_leaderboard.csv")
+save(city.reset_index(), "gold_02_city_leaderboard.csv", question)
 
 
 # 3 - which category and products sell the most
-print("\n--- 3. Category and top 5 products ---")
+question = "Question 3: Which categories and products sell the most? We add up the revenue for each category and find the top 5 products."
+print("\n" + question)
 category = done.groupby("Product_Category").agg(
     Net_Revenue=("Net_Revenue", "sum"),
     Units=("Quantity", "sum"),
@@ -51,16 +62,17 @@ category = done.groupby("Product_Category").agg(
 category["Avg_Discount"] = category["Avg_Discount"] * 100
 category = category.sort_values("Net_Revenue", ascending=False).round(2)
 print(category)
-category.to_csv("reports/gold_category.csv")
+save(category.reset_index(), "gold_03a_category.csv", question)
 
 top5 = done.groupby("Product_SKU")["Net_Revenue"].sum()
 top5 = top5.sort_values(ascending=False).head(5).round(2)
 print(top5)
-top5.to_csv("reports/gold_top5_skus.csv")
+save(top5.reset_index(), "gold_03b_top5_skus.csv", question)
 
 
 # 4 - revenue for every month
-print("\n--- 4. Monthly ---")
+question = "Question 4: How does revenue change every month? We add up the revenue for each month and compare it with the month before."
+print("\n" + question)
 month = done.groupby("Order_Month").agg(
     Net_Revenue=("Net_Revenue", "sum"),
     Orders=("Transaction_ID", "count")
@@ -68,11 +80,12 @@ month = done.groupby("Order_Month").agg(
 month["Growth_%"] = month["Net_Revenue"].pct_change() * 100
 month = month.round(2)
 print(month)
-month.to_csv("reports/gold_monthly.csv")
+save(month.reset_index(), "gold_04_monthly.csv", question)
 
 
 # 5 - which day is best
-print("\n--- 5. Day of week ---")
+question = "Question 5: Which day is best, and are weekdays better than weekends? We compare the orders and revenue of each day."
+print("\n" + question)
 days = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"]
 day = done.groupby("Order_DayOfWeek").agg(
     Orders=("Transaction_ID", "count"),
@@ -81,7 +94,7 @@ day = done.groupby("Order_DayOfWeek").agg(
 day["AOV"] = day["Net_Revenue"] / day["Orders"]
 day = day.reindex(days).round(2)
 print(day)
-day.to_csv("reports/gold_day_of_week.csv")
+save(day.reset_index(), "gold_05a_day_of_week.csv", question)
 
 weekend = done.groupby("Is_Weekend").agg(
     Orders=("Transaction_ID", "count"),
@@ -91,11 +104,12 @@ weekend["AOV"] = weekend["Net_Revenue"] / weekend["Orders"]
 weekend = weekend.round(2)
 print(weekend)
 print("Busiest day:", day["Orders"].idxmax())
-weekend.to_csv("reports/gold_weekend.csv")
+save(weekend.reset_index(), "gold_05b_weekend.csv", question)
 
 
 # 6 - customer segments
-print("\n--- 6. Customer segments ---")
+question = "Question 6: How do customer segments compare, and do customers come back? We compare the revenue of each segment and find customers with more than 1 order."
+print("\n" + question)
 segment = done.groupby("Customer_Segment").agg(
     Net_Revenue=("Net_Revenue", "sum"),
     Orders=("Transaction_ID", "count"),
@@ -115,11 +129,12 @@ segment["Repeat_%"] = customers.groupby("Customer_Segment")["Repeat"].mean() * 1
 segment = segment.round(2)
 print(segment)
 print("All repeat customers %:", round((order_count > 1).mean() * 100, 2))
-segment.to_csv("reports/gold_segments.csv")
+save(segment.reset_index(), "gold_06_segments.csv", question)
 
 
 # 7 - returned and cancelled orders (all orders)
-print("\n--- 7. Order status ---")
+question = "Question 7: How many orders are returned or cancelled, and how much money is lost? We find the % of each order status and add up the lost revenue."
+print("\n" + question)
 status = df.groupby("Order_Status").agg(
     Orders=("Transaction_ID", "count"),
     Revenue_Lost=("Revenue_Lost", "sum")
@@ -128,17 +143,18 @@ status["Share_%"] = status["Orders"] / len(df) * 100
 status = status.round(2)
 print(status)
 print("Total lost:", round(df["Revenue_Lost"].sum(), 2))
-status.to_csv("reports/gold_order_status.csv")
+save(status.reset_index(), "gold_07a_order_status.csv", question)
 
 status_category = pd.crosstab(df["Product_Category"], df["Order_Status"], normalize="index") * 100
 status_category["Revenue_Lost"] = df.groupby("Product_Category")["Revenue_Lost"].sum()
 status_category = status_category.round(2)
 print(status_category)
-status_category.to_csv("reports/gold_status_by_category.csv")
+save(status_category.reset_index(), "gold_07b_status_by_category.csv", question)
 
 
 # 8 - does late delivery give a low rating (all orders)
-print("\n--- 8. Delivery and rating ---")
+question = "Question 8: Does slow delivery give lower ratings? We find the average rating for each number of delivery days."
+print("\n" + question)
 corr = df["Delivery_Days"].corr(df["Customer_Rating"])
 print("Correlation:", round(corr, 2))
 
@@ -148,11 +164,12 @@ delivery = df.groupby("Delivery_Days").agg(
 )
 delivery = delivery.round(2)
 print(delivery)
-delivery.to_csv("reports/gold_delivery_rating.csv")
+save(delivery.reset_index(), "gold_08_delivery_rating.csv", question)
 
 
 # 9 - do discounts make people buy more
-print("\n--- 9. Discount groups ---")
+question = "Question 9: Do discounts make people buy more? We compare the units and revenue per order for each discount group."
+print("\n" + question)
 tiers = ["0% (Full Price)", "1%–10% (Low)", "11%–20% (Medium)", ">20% (Deep)"]
 discount = done.groupby("Discount_Tier").agg(
     Orders=("Transaction_ID", "count"),
@@ -161,11 +178,12 @@ discount = done.groupby("Discount_Tier").agg(
 )
 discount = discount.reindex(tiers).round(2)
 print(discount)
-discount.to_csv("reports/gold_discount_tiers.csv")
+save(discount.reset_index(), "gold_09_discount_tiers.csv", question)
 
 
 # 10 - payment methods (all orders)
-print("\n--- 10. Payment methods ---")
+question = "Question 10: Which payment methods are used the most? We compare the payment methods, overall and in each city."
+print("\n" + question)
 payment = df.groupby("Payment_Method").agg(
     Orders=("Transaction_ID", "count"),
     Net_Revenue=("Net_Revenue", "sum")
@@ -174,9 +192,9 @@ payment["AOV"] = payment["Net_Revenue"] / payment["Orders"]
 payment["Share_%"] = payment["Net_Revenue"] / payment["Net_Revenue"].sum() * 100
 payment = payment.sort_values("Orders", ascending=False).round(2)
 print(payment)
-payment.to_csv("reports/gold_payment.csv")
+save(payment.reset_index(), "gold_10a_payment.csv", question)
 
 payment_city = pd.crosstab(df["Store_City"], df["Payment_Method"], normalize="index") * 100
 payment_city = payment_city.round(2)
 print(payment_city)
-payment_city.to_csv("reports/gold_payment_by_city.csv")
+save(payment_city.reset_index(), "gold_10b_payment_by_city.csv", question)

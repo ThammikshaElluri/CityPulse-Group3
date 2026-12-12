@@ -1,3 +1,4 @@
+"Question 9: Do discounts make people buy more? We compare the units and revenue per order for each discount group.",,,
 Discount_Tier,Orders,Avg_Units,Avg_Net_Revenue
 0% (Full Price),351,2.65,395.67
 1%–10% (Low),277,2.7,411.89
